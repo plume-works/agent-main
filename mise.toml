@@ -1,3 +1,4 @@
 [tools]
 "github:iwe-org/iwe" = "0.40.0"
+pre-commit = "4.7.0"
 uv = "0.14.0"

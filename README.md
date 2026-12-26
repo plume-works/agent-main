@@ -1,1 +1,17 @@
 # agent-main
+
+The shared LLM wiki of plume-works: decisions and knowledge that affect more than one plume-works repository.
+
+Start with [the product document](docs/knowledge/data/product.md). Agents follow [the operating manual](docs/knowledge/AGENTS.md).
+
+## Set up a clone
+
+Install [mise](https://mise.jdx.dev), then run:
+
+```bash
+mise trust
+mise install
+mise exec -- pre-commit install
+```
+
+The pre-commit hooks are mandatory. They normalize and validate the knowledge base and validate agent and skill files.

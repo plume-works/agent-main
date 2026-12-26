@@ -6,61 +6,57 @@ stage: living
 
 # Product
 
-*The foundation document. Every plan, ADR, and release decision derives from
-what's written here — fill it in before anything else (the setup skill walks you
-through it, drafting most sections from your codebase). Replace each ✏️ block;
-delete the instruction lines when done.*
-
 ## What is it
 
-*One-liner first (the sentence you'd say at a party), then a short paragraph:
-what the product does, for whom, and what changes for them when it works.*
+The shared LLM wiki of plume-works: the home for the decisions and knowledge
+that affect more than one plume-works repository.
 
-✏️
+An agent or a maintainer who works in any plume-works repository reads here what
+holds across all of them. Knowledge that affects one repository stays in that
+repository.
 
 ## Users
 
-*Who actually uses it — role, context, the moment they reach for it. If there
-are distinct user groups, name each one and what a win looks like for them.
-Honest notes on who it is NOT for save entire feature debates later.*
+- **Coding agents that work in plume-works repositories** — the primary users.
+  They look up the shared decisions that bind their work, and they record new
+  ones.
+- **plume-works maintainers** — make the shared decisions.
 
-✏️
+It is not written for people outside plume-works. They can read it, because the
+repository is public.
 
 ## Platforms
 
-*Where it runs and how it's distributed: OS/browser targets, minimum versions,
-app stores or package registries, update mechanism. Note the platforms you have
-deliberately decided not to support.*
-
-✏️
+A public GitHub repository, `plume-works/agent-main`, read from a git checkout.
+It has no package, image, or release artifact.
 
 ## Stack
 
-*Languages, frameworks, key dependencies, and the repository layout in a few
-lines: where the entry points are, how the code is organized, how to build and
-run the tests. This is what a fresh agent session reads first to orient in the
-codebase.*
-
-✏️
+- **Content**: Markdown documents in `docs/knowledge/data/`, managed as a graph
+  by the `iwe` CLI. `.iwe/` holds its configuration and the document schemas.
+- **Tools**: `mise.toml` pins `iwe`, `uv`, and `pre-commit`.
+- **Checks**: the hooks in `.pre-commit-config.yaml` run `iwe normalize`,
+  `iwe schema validate`, and `validate_agent_files`. There is no application
+  code and no test suite.
 
 ## Constraints
 
-*The rules that bound every plan: performance budgets, offline requirements,
-compatibility promises, licensing limits, security or privacy obligations. A
-constraint written here is a constraint no plan has to rediscover.*
-
-✏️
+- **Scope**: only decisions and knowledge that affect more than one plume-works
+  repository. Shared knowledge is the primary purpose; a shared configuration
+  file is an exception.
+- **Precedence**: a shared decision takes precedence over a decision of a single
+  repository, unless that repository records an explicit exception.
+- **Public content**: no secrets, personal data, internal hostnames, or details
+  of private repositories. The name of a private repository is permitted.
+- **Changes**: changes go directly to `main`. The pre-commit hooks are
+  mandatory; never bypass them.
+- **License**: MIT.
 
 ## Authoring rules
 
-*Optional but powerful: project-specific rules the agent must follow when
-writing each document type, checked by the plan and ship skills before they
-write. Group by target, e.g.:*
-
-- *acceptance — "every scenario touching file paths must state cross-platform
-  behavior"*
-- *plans — "any task touching the storage layer must include a migration step"*
-- *code anchors — "verify line numbers against the current checkout, never cite
-  from memory"*
-
-✏️
+- Record only durable knowledge: what is settled, not the path taken to settle
+  it.
+- Never record a line number. `docs/knowledge/schema/code-anchors.md` gives the
+  forms of an anchor.
+- Never force-push, and never rebase a pushed branch. Bring in other history
+  with a merge.

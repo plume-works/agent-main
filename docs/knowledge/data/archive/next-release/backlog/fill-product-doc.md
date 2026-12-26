@@ -1,10 +1,10 @@
 ---
 type: task
 description: 'Complete every ✏️ block in data/product.md: the one-liner, users, platforms, stack, constraints, and any authoring rules.'
-stage: pending
+stage: done
 priority: high
 created: 2026-08-01
-rank: 100
+completed: 2026-12-26
 ---
 
 # Fill in the product doc

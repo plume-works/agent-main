@@ -1,0 +1,27 @@
+repos:
+  - repo: local
+    hooks:
+      # Rewrites files in place; pre-commit fails the commit when a file changes.
+      - id: iwe-normalize
+        name: iwe normalize
+        entry: mise exec -- iwe normalize
+        language: system
+        files: '^(docs/knowledge/.*\.md|\.iwe/.*)$'
+        pass_filenames: false
+
+      - id: iwe-schema-validate
+        name: iwe schema validate
+        entry: mise exec -- iwe schema validate
+        language: system
+        files: '^(docs/knowledge/.*\.md|\.iwe/.*)$'
+        pass_filenames: false
+
+      # Pinned to a commit of agent-devcontainer, because the package is not on PyPI.
+      - id: validate-agent-files
+        name: validate agent files
+        entry: >-
+          mise exec -- uvx --from
+          git+https://github.com/plume-works/agent-devcontainer@862591ba8a740ca2a9c10905b8dca8882c924acc#subdirectory=py_packages/validate_agent_files
+          validate_agent_files
+        language: system
+        files: '(^|/)(skills/.*/SKILL\.md|agents/.*\.agent\.md)$'
