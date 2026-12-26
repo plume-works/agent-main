@@ -1,0 +1,19 @@
+projects:
+  agent-devcontainer:
+    repo: https://github.com/plume-works/agent-devcontainer.git
+    path: repos/agent-devcontainer
+  images:
+    repo: https://github.com/plume-works/images.git
+    path: repos/images
+  quill-as-a-service:
+    repo: https://github.com/plume-works/quill-as-a-service.git
+    path: repos/quill-as-a-service
+  quill-gha:
+    repo: https://github.com/plume-works/quill-gha.git
+    path: repos/quill-gha
+  vscode-expo-bridge:
+    repo: https://github.com/plume-works/vscode-expo-bridge.git
+    path: repos/vscode-expo-bridge
+  Dr.QP:
+    repo: https://github.com/Dr-QP/Dr.QP.git
+    path: repos/Dr.QP

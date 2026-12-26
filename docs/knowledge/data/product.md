@@ -34,7 +34,9 @@ It has no package, image, or release artifact.
 
 - **Content**: Markdown documents in `docs/knowledge/data/`, managed as a graph
   by the `iwe` CLI. `.iwe/` holds its configuration and the document schemas.
-- **Tools**: `mise.toml` pins `iwe`, `uv`, and `pre-commit`.
+- **Tools**: `mise.toml` pins `iwe`, `meta`, `uv`, and `pre-commit`.
+- **Workspace**: `.meta.yaml` lists the repositories that `meta` checks out into
+  `repos/`, which git ignores.
 - **Checks**: the hooks in `.pre-commit-config.yaml` run `iwe normalize`,
   `iwe schema validate`, and `validate_agent_files`. There is no application
   code and no test suite.

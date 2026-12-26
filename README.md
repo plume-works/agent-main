@@ -15,3 +15,12 @@ mise exec -- pre-commit install
 ```
 
 The pre-commit hooks are mandatory. They normalize and validate the knowledge base and validate agent and skill files.
+
+## Check out the repositories
+
+[meta](https://github.com/gitkb/meta) checks out the repositories that `.meta.yaml` lists into `repos/`, which git ignores.
+
+```bash
+meta git update          # clone the repositories that are missing
+meta git pull --ff-only  # update this repository and the cloned ones
+```

@@ -1,0 +1,2 @@
+# Search tools skip gitignored folders; keep the checked-out repositories searchable.
+!/repos/
