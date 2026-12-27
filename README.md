@@ -13,7 +13,9 @@ mise install
 mise exec -- pre-commit install
 ```
 
-The pre-commit hooks are mandatory. They normalize and validate the knowledge base and validate agent and skill files.
+The pre-commit hooks are mandatory. They normalize and validate the knowledge base and validate agent and skill files. They also run the knowledge-graph checks that [agent-devcontainer](https://github.com/plume-works/agent-devcontainer) publishes, one of them on the commit message.
+
+`.claude/settings.json` enables the `agentdev` and `agentdev-iwe` plugins of the same repository. Claude Code offers to install them when you trust the folder.
 
 ## Check out the repositories
 

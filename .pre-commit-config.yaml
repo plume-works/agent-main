@@ -1,4 +1,15 @@
+default_install_hook_types: [pre-commit, commit-msg]
 repos:
+  # The knowledge-graph checks that agent-devcontainer publishes: docs/knowledge/schema/.
+  - repo: https://github.com/plume-works/agent-devcontainer
+    rev: 8f2bf0010a596ff578ecdc478a4c5ea40177f80f
+    hooks:
+      - id: completion-evidence
+      - id: ship-records
+      - id: banned-frontmatter-keys
+      - id: check-anchors
+      - id: shared-ranks
+
   - repo: local
     hooks:
       # Rewrites files in place; pre-commit fails the commit when a file changes.
