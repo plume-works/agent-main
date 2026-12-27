@@ -1,5 +1,5 @@
 [tools]
 "github:gitkb/meta" = "0.4.1"
-"github:iwe-org/iwe" = "0.40.0"
+"github:iwe-org/iwe" = { version = "0.40.0", version_prefix = "iwe-v" }
 pre-commit = "4.7.0"
 uv = "0.14.0"
