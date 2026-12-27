@@ -9,7 +9,6 @@ Start with [the product document](docs/knowledge/data/product.md). Agents follow
 Install [mise](https://mise.jdx.dev), then run:
 
 ```bash
-mise trust
 mise install
 mise exec -- pre-commit install
 ```
