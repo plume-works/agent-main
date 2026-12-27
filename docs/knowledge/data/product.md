@@ -52,6 +52,9 @@ It has no package, image, or release artifact.
   of private repositories. The name of a private repository is permitted.
 - **Changes**: changes go directly to `main`. The pre-commit hooks are
   mandatory; never bypass them.
+- **Names**: the prefix of a new name is `pluwe`, not `plume`. The organization
+  name changes from `plume-works` to Pluwe-HQ. An address on GitHub keeps
+  `plume-works` until the organization is renamed there.
 - **License**: MIT.
 
 ## Authoring rules

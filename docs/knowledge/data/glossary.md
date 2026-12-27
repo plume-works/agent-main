@@ -6,6 +6,15 @@ stage: living
 
 # Glossary
 
-No term is settled yet. `schema/glossary.md` gives the format and the rules.
+The words that hold across the repositories that agent-main serves.
+`schema/glossary.md` gives the format and the rules.
 
 ## Language
+
+### Names
+
+**Pluwe**: The main prefix of the names that the project gives to its own
+things. The spelling is intended. *Avoid*: Plume
+
+**Pluwe-HQ**: The name of the GitHub organization of the project, which replaces
+PlumeWorks. *Avoid*: PlumeWorks
