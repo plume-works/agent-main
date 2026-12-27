@@ -8,22 +8,22 @@ stage: living
 
 ## What is it
 
-The shared LLM wiki of plume-works: the home for the decisions and knowledge
-that affect more than one plume-works repository.
+The shared LLM wiki of the plume-works repositories and `Dr-QP/Dr.QP`: the home
+for the decisions and knowledge that affect more than one of them. `.meta.yaml`
+lists these repositories.
 
-An agent or a maintainer who works in any plume-works repository reads here what
+An agent or a maintainer who works in any of these repositories reads here what
 holds across all of them. Knowledge that affects one repository stays in that
 repository.
 
 ## Users
 
-- **Coding agents that work in plume-works repositories** — the primary users.
-  They look up the shared decisions that bind their work, and they record new
-  ones.
-- **plume-works maintainers** — make the shared decisions.
+- **Coding agents that work in these repositories** — the primary users. They
+  look up the shared decisions that bind their work, and they record new ones.
+- **The maintainers of these repositories** — make the shared decisions.
 
-It is not written for people outside plume-works. They can read it, because the
-repository is public.
+It is not written for other people. They can read it, because the repository is
+public.
 
 ## Platforms
 
@@ -43,9 +43,9 @@ It has no package, image, or release artifact.
 
 ## Constraints
 
-- **Scope**: only decisions and knowledge that affect more than one plume-works
-  repository. Shared knowledge is the primary purpose; a shared configuration
-  file is an exception.
+- **Scope**: only decisions and knowledge that affect more than one of the
+  repositories that `.meta.yaml` lists. Shared knowledge is the primary purpose;
+  a shared configuration file is an exception.
 - **Precedence**: a shared decision takes precedence over a decision of a single
   repository, unless that repository records an explicit exception.
 - **Public content**: no secrets, personal data, internal hostnames, or details

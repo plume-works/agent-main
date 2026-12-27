@@ -1,6 +1,6 @@
 # agent-main
 
-The shared LLM wiki of plume-works: decisions and knowledge that affect more than one plume-works repository.
+The shared LLM wiki of the plume-works repositories and [Dr.QP](https://github.com/Dr-QP/Dr.QP): decisions and knowledge that affect more than one of them. `.meta.yaml` lists the repositories.
 
 Start with [the product document](docs/knowledge/data/product.md). Agents follow [the operating manual](docs/knowledge/AGENTS.md).
 

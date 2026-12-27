@@ -5,8 +5,8 @@ description: The steps to decide whether a decision belongs in agent-main, recor
 
 # Record a shared decision
 
-1. Confirm that the decision affects more than one plume-works repository. If it
-   affects one, record it in that repository and stop.
+1. Confirm that the decision affects more than one of the repositories that
+   `.meta.yaml` lists. If it affects one, record it in that repository and stop.
 2. Confirm that the decision qualifies as an ADR under
    `docs/knowledge/schema/adrs.md`. If it does not,
    `docs/knowledge/SCHEMA.md#what-goes-where` names the document type for it.
