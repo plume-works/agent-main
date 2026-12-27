@@ -17,3 +17,6 @@ projects:
   Dr.QP:
     repo: https://github.com/Dr-QP/Dr.QP.git
     path: repos/Dr.QP
+  homelab-deployments:
+    repo: https://github.com/anton-matosov/homelab-deployments.git
+    path: repos/homelab-deployments
