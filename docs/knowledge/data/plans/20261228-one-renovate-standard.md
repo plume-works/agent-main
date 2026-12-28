@@ -229,7 +229,7 @@ Create: `bunfig.toml`
   exits 0.
 - [x] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
 - [x] ADR-0098 of that repository is at `stage: deprecated` in its archive.
-- [ ] Each comment on Renovate's wait that named ADR-0098 names ADR-0001 of
+- [x] Each comment on Renovate's wait that named ADR-0098 names ADR-0001 of
   `plume-works/agent-main`.
 - [ ] Each comment on `exclude-newer` that named ADR-0098 names ADR-0002 of
   `plume-works/agent-main`.
