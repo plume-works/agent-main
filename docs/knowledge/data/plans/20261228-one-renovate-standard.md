@@ -225,7 +225,7 @@ Create: `bunfig.toml`
   `github>plume-works/agent-main//renovate/standard` and holds only the file
   pattern of `devcontainer-compose-pins.yml` and the custom manager of
   `scripts/install-toolchain`.
-- [ ] `renovate-config-validator --strict --no-global .github/renovate.json`
+- [x] `renovate-config-validator --strict --no-global .github/renovate.json`
   exits 0.
 - [ ] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
 - [ ] ADR-0098 of that repository is at `stage: deprecated` in its archive.
