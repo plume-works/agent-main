@@ -256,7 +256,7 @@ Rename: `devcontainer-compose-pins.yml` to
   `.devcontainer/docker-compose.pins.yml`.
 - [x] No file that the `**Files:**` line of this task lists names
   `devcontainer-compose-pins.yml`.
-- [ ] The path filter of `.github/workflows/ci.yml` has these lines in place of
+- [x] The path filter of `.github/workflows/ci.yml` has these lines in place of
   `- .devcontainer/**`:
 
 ```yaml
