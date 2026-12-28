@@ -1,10 +1,10 @@
 ---
 type: task
 description: Plan the Renovate rules that plume-works repositories share, the first piece of work in agent-main.
-stage: pending
+stage: done
 priority: high
 created: 2026-12-26
-rank: 400
+completed: 2026-12-28
 ---
 
 # Plan the shared Renovate rules
