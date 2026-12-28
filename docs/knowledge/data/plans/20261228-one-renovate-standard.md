@@ -237,7 +237,7 @@ run there after it
 Rename: `devcontainer-compose-pins.yml` to
 `.devcontainer/docker-compose.pins.yml`; Create: `bunfig.toml`
 
-- [ ] `.github/renovate.json` extends
+- [x] `.github/renovate.json` extends
   `github>plume-works/agent-main//renovate/standard` and holds only the custom
   manager of `scripts/install-toolchain` and this rule:
 
