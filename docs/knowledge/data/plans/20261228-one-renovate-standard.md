@@ -252,7 +252,7 @@ Rename: `devcontainer-compose-pins.yml` to
 
 - [x] `renovate-config-validator --strict --no-global .github/renovate.json`
   exits 0.
-- [ ] `devcontainer-compose-pins.yml` is renamed to
+- [x] `devcontainer-compose-pins.yml` is renamed to
   `.devcontainer/docker-compose.pins.yml`.
 - [ ] No file that the `**Files:**` line of this task lists names
   `devcontainer-compose-pins.yml`.
