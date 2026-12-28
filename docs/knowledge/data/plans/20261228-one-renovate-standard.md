@@ -221,7 +221,7 @@ run there after it
 `docs/knowledge/data/adr/0098-renovate-keeps-pins-current-after-a-wait.md`;
 Create: `bunfig.toml`
 
-- [ ] `.github/renovate.json` extends
+- [x] `.github/renovate.json` extends
   `github>plume-works/agent-main//renovate/standard` and holds only the file
   pattern of `devcontainer-compose-pins.yml` and the custom manager of
   `scripts/install-toolchain`.
