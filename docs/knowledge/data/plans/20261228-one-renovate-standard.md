@@ -203,7 +203,7 @@ Assumption: `plume-works/images` keeps its group for its own images.
   rule with the daily window, the registry of Docker's apt packages, the rule
   that disables the base images of child Dockerfiles, and the group of its own
   images.
-- [ ] `renovate-config-validator --strict --no-global renovate.json` exits 0.
+- [x] `renovate-config-validator --strict --no-global renovate.json` exits 0.
 
 ### Task 3: plume-works/images runs the standard
 
