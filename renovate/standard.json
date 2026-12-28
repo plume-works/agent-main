@@ -1,0 +1,138 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The Renovate standard of agent-main and of the repositories that .meta.yaml lists: ADR-0001. An edit reaches every repository on its next Renovate run. The pull request body leaves out Renovate's boilerplate, because squash merges copy it into the commit message.",
+  "extends": [
+    "config:recommended",
+    ":enablePreCommit",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "prHeader": "",
+  "prBodyTemplate": "{{{table}}}{{{warnings}}}{{{notes}}}{{{changelogs}}}",
+  "automerge": true,
+  "prHourlyLimit": 0,
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "description": "A refresh has no release timestamp. The package manager applies the wait to the packages.",
+    "enabled": true,
+    "minimumReleaseAge": null
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "A version below a `# renovate:` comment: an ARG, a YAML value, a Terraform attribute, or a Python constant",
+      "managerFilePatterns": [
+        "/(^|/)([^/]+\\.)?Dockerfile$/",
+        "/^\\.github/.+\\.ya?ml$/",
+        "/\\.tf$/",
+        "/^tests/.+\\.py$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z.-]+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>\\S+))?[ \\t]*\\n\\s*(?:ARG )?\\w+\\s*[=:]\\s*[\"']?(?<currentValue>[^\\s\"']+)"
+      ],
+      "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}semver-coerced{{/if}}",
+      "extractVersionTemplate": "{{#if extractVersion}}{{{extractVersion}}}{{else}}^v?(?<version>.+)${{/if}}"
+    },
+    {
+      "customType": "regex",
+      "description": "A commit below a `# renovate:` comment whose currentValue names the branch the pin follows",
+      "managerFilePatterns": ["/(^|/)([^/]+\\.)?Dockerfile$/", "/^\\.github/.+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>git-refs) depName=(?<depName>\\S+) currentValue=(?<currentValue>\\S+)\\s+(?:ARG )?\\w+\\s*[=:]\\s*(?<currentDigest>[0-9a-f]{40})"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "The agent-devcontainer commit whose hooks pre-commit runs. The pin follows main",
+      "managerFilePatterns": ["/^\\.pre-commit-config\\.yaml$/"],
+      "matchStrings": [
+        "repo: (?<depName>https://github\\.com/plume-works/agent-devcontainer)\\s+rev: (?<currentDigest>[0-9a-f]{40})",
+        "git\\+(?<depName>https://github\\.com/plume-works/agent-devcontainer)@(?<currentDigest>[0-9a-f]{40})"
+      ],
+      "currentValueTemplate": "main",
+      "datasourceTemplate": "git-refs"
+    },
+    {
+      "customType": "regex",
+      "description": "npm packages that pre-commit hooks run through bunx",
+      "managerFilePatterns": ["/^\\.pre-commit-config\\.yaml$/"],
+      "matchStrings": ["bunx (?:--package )?(?<depName>[@a-z][^\\s@]*)@(?<currentValue>\\d\\S*)"],
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "description": "Docker images that pre-commit hooks run",
+      "managerFilePatterns": ["/^\\.pre-commit-config\\.yaml$/"],
+      "matchStrings": [
+        "(?<depName>[a-z0-9./-]+):(?<currentValue>[^\\s@]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "An x.y.0 release waits longer, since those usually carry the most bugs. Renovate knows only `version` when it picks a release, and only `newVersion` when it sets the stability check",
+      "matchJsonata": [
+        "$contains(version, /(^|[^0-9.])\\d+\\.\\d+\\.0($|[^0-9.])/)",
+        "$contains(newVersion, /(^|[^0-9.])\\d+\\.\\d+\\.0($|[^0-9.])/)"
+      ],
+      "minimumReleaseAge": "10 days"
+    },
+    {
+      "description": "These sources publish no release timestamps, so the wait would hold their updates forever. This rule stays below the x.y.0 rule, which would bring the wait back",
+      "matchDatasources": ["git-refs", "github-digest", "deb"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "The Coder registry publishes no release timestamps",
+      "matchDatasources": ["terraform-module"],
+      "matchPackageNames": ["registry.coder.com/**"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "GHCR publishes no release timestamps",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "The 1Password CLI is looked up as its Docker image, because its default GitHub repository is not public. mise.toml holds a plain version, so no digest is pinned",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["op", "aqua:1password/cli"],
+      "overrideDatasource": "docker",
+      "overridePackageName": "1password/op",
+      "versioning": "semver",
+      "pinDigests": false
+    },
+    {
+      "description": "The agent-devcontainer hooks have no releases. The custom manager above follows main instead",
+      "matchManagers": ["pre-commit"],
+      "matchPackageNames": ["plume-works/agent-devcontainer"],
+      "enabled": false
+    },
+    {
+      "description": "Every uv pin in a repository moves in one pull request",
+      "matchDepNames": ["uv", "astral-sh/uv", "docker.io/astral/uv"],
+      "groupName": "uv",
+      "separateMajorMinor": false
+    },
+    {
+      "description": "Every bun pin in a repository moves in one pull request",
+      "matchDepNames": ["bun", "oven-sh/bun", "@types/bun"],
+      "groupName": "bun",
+      "separateMajorMinor": false
+    },
+    {
+      "description": "One refresh for all uv.lock files",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "matchManagers": ["pep621"],
+      "groupName": "uv lock files"
+    },
+    {
+      "description": "One refresh for all bun.lock files",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "matchManagers": ["bun"],
+      "groupName": "bun lock files"
+    }
+  ]
+}

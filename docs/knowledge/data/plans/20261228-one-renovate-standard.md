@@ -51,7 +51,7 @@ Assumption: `plume-works/images` keeps its group for its own images.
 
 **Files:** Create: `renovate/standard.json`
 
-- [ ] `renovate/standard.json` holds this text:
+- [x] `renovate/standard.json` holds this text:
 
 ```json
 {
