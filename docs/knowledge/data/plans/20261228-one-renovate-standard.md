@@ -264,7 +264,7 @@ Rename: `devcontainer-compose-pins.yml` to
 - .devcontainer/**/!(docker-compose.pins.yml)
 ```
 
-- [ ] The `devcontainer-sandbox` skill takes the Compose files from
+- [x] The `devcontainer-sandbox` skill takes the Compose files from
   `dockerComposeFile` in `devcontainer.json`, so it holds whatever names a
   repository gives those files.
 - [x] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
