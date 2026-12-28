@@ -198,7 +198,7 @@ Assumption: `plume-works/images` keeps its group for its own images.
 
 **Files:** Modify, in `plume-works/images`: `renovate.json`
 
-- [ ] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
+- [x] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
   and holds only the ignored preset, the `ubuntu-snapshot` datasource and its
   rule with the daily window, the registry of Docker's apt packages, the rule
   that disables the base images of child Dockerfiles, and the group of its own
