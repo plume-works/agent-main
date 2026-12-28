@@ -36,14 +36,21 @@ Updates merge on their own only where a required check runs the tests, so
 `plume-works/quill-as-a-service` and `plume-works/vscode-expo-bridge` get that
 check before they move.
 
+The preset adds a digest to every image that has none. Where a repository names
+its own image in a file whose change builds that image, the digest would start
+the build that replaces it, without end. There, a rule of the repository turns
+the digest off. `plume-works/agent-devcontainer` and `Dr-QP/Dr.QP` keep the
+digest of their own image in `.devcontainer/docker-compose.pins.yml`, which
+Renovate finds by its default pattern and which their image builds leave out.
+`plume-works/quill-as-a-service` builds its images on every push to `main`, so
+its `compose.yml` names the image by tag alone.
+
 Renovate's wait covers only the releases that it proposes, so uv and Bun hold
 the packages of a lock file for 3 days themselves:
 [ADR-0002](../adr/0002-uv-and-bun-hold-lock-files-for-3-days.md). Every
 repository with a `uv.lock` sets `exclude-newer`, and every repository with a
 `bun.lock` sets `install.minimumReleaseAge` in `bunfig.toml`. Task 4, Task 8,
 and Task 14 add the Bun setting.
-
-Assumption: `plume-works/images` keeps its group for its own images.
 
 ## Implementation Steps
 
@@ -216,17 +223,50 @@ run there after it
 ### Task 4: Move plume-works/agent-devcontainer to the standard
 
 **Files:** Modify, in `plume-works/agent-devcontainer`: `.github/renovate.json`,
+`.github/workflows/ci.yml`, `.github/workflows/primary-checks.yml`,
+`.github/workflows/validate-renovate-config.yml`,
+`.devcontainer/devcontainer.json`, `.devcontainer/docker-compose.yml`,
+`scripts/pre-commit-ci-range.py`,
+`scripts/tests/test_agentdev_devcontainer_repository.py`,
+`.agents/plugins/agentdev/skills/devcontainer-sandbox/SKILL.md`,
 `pyproject.toml`, `py_packages/agentdev_runtime/pyproject.toml`,
 `docker/devcontainer/agentdev-devcontainer.Dockerfile`,
+`docs/knowledge/data/product.md`,
+`docs/knowledge/data/guides/drqp-devcontainer-testing.md`,
 `docs/knowledge/data/adr/0098-renovate-keeps-pins-current-after-a-wait.md`;
-Create: `bunfig.toml`
+Rename: `devcontainer-compose-pins.yml` to
+`.devcontainer/docker-compose.pins.yml`; Create: `bunfig.toml`
 
-- [x] `.github/renovate.json` extends
-  `github>plume-works/agent-main//renovate/standard` and holds only the file
-  pattern of `devcontainer-compose-pins.yml` and the custom manager of
-  `scripts/install-toolchain`.
-- [x] `renovate-config-validator --strict --no-global .github/renovate.json`
+- [ ] `.github/renovate.json` extends
+  `github>plume-works/agent-main//renovate/standard` and holds only the custom
+  manager of `scripts/install-toolchain` and this rule:
+
+```json
+{
+  "description": "CI builds this image when the file changes, so a digest here would trigger the build that replaces it, forever. docker-compose.pins.yml holds the digest",
+  "matchFileNames": [".devcontainer/docker-compose.yml"],
+  "matchPackageNames": ["ghcr.io/plume-works/agentdev-devcontainer"],
+  "pinDigests": false
+}
+```
+
+- [ ] `renovate-config-validator --strict --no-global .github/renovate.json`
   exits 0.
+- [ ] `devcontainer-compose-pins.yml` is renamed to
+  `.devcontainer/docker-compose.pins.yml`.
+- [ ] No file that the `**Files:**` line of this task lists names
+  `devcontainer-compose-pins.yml`.
+- [ ] The path filter of `.github/workflows/ci.yml` has these lines in place of
+  `- .devcontainer/**`:
+
+```yaml
+# Every file but the digest pin: a build on its update would replace the digest, forever.
+- .devcontainer/**/!(docker-compose.pins.yml)
+```
+
+- [ ] The `devcontainer-sandbox` skill takes the Compose files from
+  `dockerComposeFile` in `devcontainer.json`, so it holds whatever names a
+  repository gives those files.
 - [x] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
 - [x] ADR-0098 of that repository is at `stage: deprecated` in its archive.
 - [x] Each comment on Renovate's wait that named ADR-0098 names ADR-0001 of
@@ -287,14 +327,40 @@ run there after it
 ### Task 10: Move Dr-QP/Dr.QP to the standard
 
 **Files:** Modify, in `Dr-QP/Dr.QP`: `.github/renovate.json`,
+`.github/actions/paths-filter/action.yml`, `.github/workflows/ci.yml`,
+`.github/workflows/validate-renovate-config.yml`,
+`.devcontainer/devcontainer.json`, `.devcontainer/docker-compose.yml`,
+`.agent.metadata.json`,
 `docs/knowledge/data/architecture/renovate-release-age.md`,
-`docs/knowledge/data/architecture/hosted-renovate-app.md`
+`docs/knowledge/data/architecture/hosted-renovate-app.md`; Rename:
+`devcontainer-compose-pins.yml` to `.devcontainer/docker-compose.pins.yml`
 
 - [ ] `.github/renovate.json` extends
-  `github>plume-works/agent-main//renovate/standard` and holds only the file
-  pattern of `devcontainer-compose-pins.yml`.
+  `github>plume-works/agent-main//renovate/standard` and holds only this rule:
+
+```json
+{
+  "description": "CI builds this image when the file changes, so a digest here would trigger the build that replaces it, forever. docker-compose.pins.yml holds the digest",
+  "matchFileNames": [".devcontainer/docker-compose.yml"],
+  "matchPackageNames": ["ghcr.io/dr-qp/lyrical-ros-desktop"],
+  "pinDigests": false
+}
+```
+
 - [ ] `renovate-config-validator --strict --no-global .github/renovate.json`
   exits 0.
+- [ ] `devcontainer-compose-pins.yml` is renamed to
+  `.devcontainer/docker-compose.pins.yml`.
+- [ ] No file that the `**Files:**` line of this task lists names
+  `devcontainer-compose-pins.yml`.
+- [ ] The `ros` filter of `.github/actions/paths-filter/action.yml` has these
+  lines in place of `- .devcontainer/**`:
+
+```yaml
+# Every file but the digest pin: a build on its update would replace the digest, forever.
+- .devcontainer/**/!(docker-compose.pins.yml)
+```
+
 - [ ] `renovate-release-age.md` names ADR-0001 and ADR-0002 of
   `plume-works/agent-main` as the decisions, and describes no daily window.
 - [ ] `hosted-renovate-app.md` describes no group of mise tools.
@@ -329,7 +395,17 @@ run there after it
 `bunfig.toml`
 
 - [ ] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
-  and holds no rule of its own.
+  and holds only this rule:
+
+```json
+{
+  "description": "CI builds this image on every push to main, so a digest here would trigger the build that replaces it, forever",
+  "matchFileNames": ["compose.yml"],
+  "matchPackageNames": ["ghcr.io/plume-works/quill-as-a-service"],
+  "pinDigests": false
+}
+```
+
 - [ ] `renovate-config-validator --strict --no-global renovate.json` exits 0.
 - [ ] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
 
@@ -450,9 +526,30 @@ run there after it
 
 ### Scenario: Images and actions are pinned to content
 
-- **WHEN** a repository uses a Docker image or a GitHub action by its tag alone
+- **WHEN** a repository uses a Docker image or a GitHub action by its tag alone,
+  and the image is not the repository's own image in a file whose change builds
+  it
 - **THEN** Renovate proposes its digest or its commit
 - **Checked at ship:** `renovate/standard.json`
+
+### Scenario: A digest update of a repository's own image does not rebuild it
+
+- **WHEN** Renovate moves the digest of `agentdev-devcontainer` in
+  `plume-works/agent-devcontainer`, or of `lyrical-ros-desktop` in `Dr-QP/Dr.QP`
+- **THEN** the merge starts no build of that image
+- **Checked at ship:** `.github/workflows/ci.yml` of
+  `plume-works/agent-devcontainer`, and
+  `.github/actions/paths-filter/action.yml` of `Dr-QP/Dr.QP`
+
+### Scenario: An own image stays without a digest where a digest would rebuild it
+
+- **WHEN** `.devcontainer/docker-compose.yml` of
+  `plume-works/agent-devcontainer` or `Dr-QP/Dr.QP`, or `compose.yml` of
+  `plume-works/quill-as-a-service`, names the repository's own image by its tag
+- **THEN** Renovate proposes no digest for it
+- **Checked at ship:** `.github/renovate.json` of
+  `plume-works/agent-devcontainer` and of `Dr-QP/Dr.QP`, and `renovate.json` of
+  `plume-works/quill-as-a-service`
 
 ### Scenario: agent-main follows the hooks of agent-devcontainer
 

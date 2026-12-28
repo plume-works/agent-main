@@ -38,6 +38,9 @@ together, so that each merge rebases the others and runs their checks again.
   selects merge on their own.
 - A repository without required checks cannot let updates merge on their own.
   `agent-main` has no CI, so a person merges its updates.
+- A repository's own image has no digest in a file whose change builds that
+  image: each digest would start the build that replaces it, without end. The
+  repository's own configuration makes that exception.
 - Renovate applies the wait only to the releases that it proposes.
   [ADR-0002](0002-uv-and-bun-hold-lock-files-for-3-days.md) gives the wait of
   the packages inside a lock file.
