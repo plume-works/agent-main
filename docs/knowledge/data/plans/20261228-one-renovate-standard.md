@@ -36,11 +36,14 @@ Updates merge on their own only where a required check runs the tests, so
 `plume-works/quill-as-a-service` and `plume-works/vscode-expo-bridge` get that
 check before they move.
 
-Assumptions:
+Renovate's wait covers only the releases that it proposes, so uv and Bun hold
+the packages of a lock file for 3 days themselves:
+[ADR-0002](../adr/0002-uv-and-bun-hold-lock-files-for-3-days.md). Every
+repository with a `uv.lock` sets `exclude-newer`, and every repository with a
+`bun.lock` sets `install.minimumReleaseAge` in `bunfig.toml`. Task 4, Task 8,
+and Task 14 add the Bun setting.
 
-- Bun applies the 3-day wait to `bun.lock` through `install.minimumReleaseAge`
-  in `bunfig.toml`, as `exclude-newer` does for `uv.lock`.
-- `plume-works/images` keeps its group for its own images.
+Assumption: `plume-works/images` keeps its group for its own images.
 
 ## Implementation Steps
 
@@ -226,7 +229,9 @@ Create: `bunfig.toml`
   exits 0.
 - [ ] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
 - [ ] ADR-0098 of that repository is at `stage: deprecated` in its archive.
-- [ ] Each comment that named ADR-0098 names ADR-0001 of
+- [ ] Each comment on Renovate's wait that named ADR-0098 names ADR-0001 of
+  `plume-works/agent-main`.
+- [ ] Each comment on `exclude-newer` that named ADR-0098 names ADR-0002 of
   `plume-works/agent-main`.
 
 ### Task 5: plume-works/agent-devcontainer runs the standard
@@ -290,8 +295,8 @@ run there after it
   pattern of `devcontainer-compose-pins.yml`.
 - [ ] `renovate-config-validator --strict --no-global .github/renovate.json`
   exits 0.
-- [ ] `renovate-release-age.md` names ADR-0001 of `plume-works/agent-main` as
-  the decision, and describes no daily window.
+- [ ] `renovate-release-age.md` names ADR-0001 and ADR-0002 of
+  `plume-works/agent-main` as the decisions, and describes no daily window.
 - [ ] `hosted-renovate-app.md` describes no group of mise tools.
 
 ### Task 11: Dr-QP/Dr.QP runs the standard
@@ -397,9 +402,17 @@ run there after it
 ### Scenario: An x.y.0 release waits longer
 
 - **WHEN** a dependency publishes an `x.y.0` release
-- **THEN** Renovate proposes it once it is 10 days old. A lock file refresh can
-  take it after 3 days, because the package manager has one wait
+- **THEN** Renovate proposes it once it is 10 days old
 - **Checked at ship:** `renovate/standard.json`
+
+### Scenario: A lock file refresh waits 3 days for every release
+
+- **WHEN** Renovate refreshes a `uv.lock` or a `bun.lock`
+- **THEN** the lock file takes no registry release younger than 3 days. An
+  `x.y.0` release that a version range allows waits 3 days there, not 10
+- **Checked at ship:**
+  `docs/knowledge/data/adr/0002-uv-and-bun-hold-lock-files-for-3-days.md`, and
+  the `pyproject.toml` or `bunfig.toml` beside each lock file
 
 ### Scenario: A source without timestamps does not wait
 
@@ -452,6 +465,8 @@ run there after it
 
 - [One Renovate standard for every
   repository](../adr/0001-one-renovate-standard-for-every-repository.md)
+- [uv and Bun hold the packages of a lock file for 3
+  days](../adr/0002-uv-and-bun-hold-lock-files-for-3-days.md)
 
 ## Verification
 

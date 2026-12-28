@@ -38,6 +38,6 @@ together, so that each merge rebases the others and runs their checks again.
   selects merge on their own.
 - A repository without required checks cannot let updates merge on their own.
   `agent-main` has no CI, so a person merges its updates.
-- Renovate applies the wait only to the updates that it proposes. The package
-  manager of each lock file applies 3 days to the packages those depend on. It
-  has one wait for all releases, security fixes included.
+- Renovate applies the wait only to the releases that it proposes.
+  [ADR-0002](0002-uv-and-bun-hold-lock-files-for-3-days.md) gives the wait of
+  the packages inside a lock file.
