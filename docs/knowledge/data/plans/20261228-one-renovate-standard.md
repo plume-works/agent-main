@@ -227,7 +227,7 @@ Create: `bunfig.toml`
   `scripts/install-toolchain`.
 - [x] `renovate-config-validator --strict --no-global .github/renovate.json`
   exits 0.
-- [ ] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
+- [x] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
 - [ ] ADR-0098 of that repository is at `stage: deprecated` in its archive.
 - [ ] Each comment on Renovate's wait that named ADR-0098 names ADR-0001 of
   `plume-works/agent-main`.
