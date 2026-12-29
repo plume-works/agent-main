@@ -391,8 +391,8 @@ run there after it
 
 ### Task 14: Move plume-works/quill-as-a-service to the standard
 
-**Files:** Modify, in `plume-works/quill-as-a-service`: `renovate.json`; Create:
-`bunfig.toml`
+**Files:** Modify, in `plume-works/quill-as-a-service`: `renovate.json`,
+`pyproject.toml`; Create: `bunfig.toml`
 
 - [ ] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
   and holds only this rule:
