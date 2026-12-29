@@ -451,7 +451,7 @@ run there after it
 
 - [x] The Dependency Dashboard of `plume-works/agent-main` reports no
   configuration problem.
-- [ ] That dashboard lists `https://github.com/plume-works/agent-devcontainer`.
+- [x] That dashboard lists `https://github.com/plume-works/agent-devcontainer`.
 
 ### Task 20: The weekly refresh is one pull request for each package manager
 
