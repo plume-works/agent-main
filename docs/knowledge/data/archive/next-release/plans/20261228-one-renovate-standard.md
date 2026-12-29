@@ -1,7 +1,9 @@
 ---
 type: plan
 description: Give agent-main and every repository that .meta.yaml lists the same Renovate rules, through one preset in agent-main.
+stage: done
 created: 2026-12-28
+completed: 2026-12-29
 release: internal
 ---
 
@@ -13,8 +15,7 @@ Without a shared standard, this repository and the repositories that
 `.meta.yaml` lists wait for releases, merge updates, pin actions, and refresh
 lock files in different ways: some have no release wait, and some copy the same
 rules by hand. The backlog task [Plan the shared Renovate
-rules](../archive/next-release/backlog/plan-shared-renovate-rules.md) asks for
-one standard.
+rules](../backlog/plan-shared-renovate-rules.md) asks for one standard.
 
 The first preset, `renovate/default.json`, adds only the shape of the pull
 request body to `config:recommended`, so it does not make the rules the same.
@@ -47,7 +48,7 @@ its `compose.yml` names the image by tag alone.
 
 Renovate's wait covers only the releases that it proposes, so uv and Bun hold
 the packages of a lock file for 3 days themselves:
-[ADR-0002](../adr/0002-uv-and-bun-hold-lock-files-for-3-days.md). Every
+[ADR-0002](../../../adr/0002-uv-and-bun-hold-lock-files-for-3-days.md). Every
 repository with a `uv.lock` sets `exclude-newer`, and every repository with a
 `bun.lock` sets `install.minimumReleaseAge` in `bunfig.toml`. Task 4, Task 8,
 and Task 14 add the Bun setting.
@@ -563,9 +564,9 @@ run there after it
 ## ADRs
 
 - [One Renovate standard for every
-  repository](../adr/0001-one-renovate-standard-for-every-repository.md)
+  repository](../../../adr/0001-one-renovate-standard-for-every-repository.md)
 - [uv and Bun hold the packages of a lock file for 3
-  days](../adr/0002-uv-and-bun-hold-lock-files-for-3-days.md)
+  days](../../../adr/0002-uv-and-bun-hold-lock-files-for-3-days.md)
 
 ## Verification
 
@@ -580,7 +581,7 @@ run there after it
 - CI for `agent-main`.
 - The check of the first weekly refresh in `plume-works/agent-devcontainer`:
   [The weekly lock file refresh is one pull request for each package
-  manager](20261229-weekly-lock-file-refresh.md).
+  manager](../../../plans/20261229-weekly-lock-file-refresh.md).
 - A pre-commit hook that validates the preset.
 - Different update rules for `homelab-deployments`.
 - A window or a commit limit for the updates of our own images.

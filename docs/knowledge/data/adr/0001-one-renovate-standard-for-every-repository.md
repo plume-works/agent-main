@@ -1,6 +1,6 @@
 ---
 type: adr
-stage: proposed
+stage: accepted
 ---
 
 # One Renovate standard for every repository

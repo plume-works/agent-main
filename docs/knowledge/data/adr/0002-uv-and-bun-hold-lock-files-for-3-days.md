@@ -1,6 +1,6 @@
 ---
 type: adr
-stage: proposed
+stage: accepted
 ---
 
 # uv and Bun hold the packages of a lock file for 3 days

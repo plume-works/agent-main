@@ -9,7 +9,8 @@ release: internal
 
 ## Context
 
-[One Renovate standard for every repository](20261228-one-renovate-standard.md)
+[One Renovate standard for every
+repository](../archive/next-release/plans/20261228-one-renovate-standard.md)
 groups the refresh of lock files by package manager. The standard sets no
 schedule for the refresh, so Renovate's default applies: before 4am on Monday.
 The first scheduled run shows that the groups work.
