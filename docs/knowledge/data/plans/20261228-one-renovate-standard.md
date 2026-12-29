@@ -9,15 +9,15 @@ release: internal
 
 ## Context
 
-This repository and the repositories that `.meta.yaml` lists wait for releases,
-merge updates, pin actions, and refresh lock files in different ways. Some have
-no release wait, and some copy the same rules by hand. The backlog task [Plan
-the shared Renovate
+Without a shared standard, this repository and the repositories that
+`.meta.yaml` lists wait for releases, merge updates, pin actions, and refresh
+lock files in different ways: some have no release wait, and some copy the same
+rules by hand. The backlog task [Plan the shared Renovate
 rules](../archive/next-release/backlog/plan-shared-renovate-rules.md) asks for
 one standard.
 
-Every repository already extends `renovate/default.json`, which adds only the
-shape of the pull request body to `config:recommended`.
+The first preset, `renovate/default.json`, adds only the shape of the pull
+request body to `config:recommended`, so it does not make the rules the same.
 
 ## Approach
 
@@ -454,16 +454,7 @@ run there after it
   configuration problem.
 - [x] That dashboard lists `https://github.com/plume-works/agent-devcontainer`.
 
-### Task 20: The weekly refresh is one pull request for each package manager
-
-**Closed by:** the first Monday Renovate run after Task 5
-
-- [ ] A Renovate pull request in `plume-works/agent-devcontainer` refreshes both
-  `uv.lock` files and no `bun.lock`.
-- [ ] A Renovate pull request in `plume-works/agent-devcontainer` refreshes
-  `bun.lock` and no `uv.lock`.
-
-### Task 21: Delete the first preset
+### Task 20: Delete the first preset
 
 **Files:** Delete: `renovate/default.json`
 
@@ -514,7 +505,8 @@ run there after it
 
 ### Scenario: Updates come in any run
 
-- **WHEN** an update has passed its wait
+- **WHEN** an update has passed its wait, other than the Ubuntu snapshot of
+  `plume-works/images` or a lock file refresh
 - **THEN** the next Renovate run proposes it at any hour, up to Renovate's
   default limit of 10 open pull requests
 - **Checked at ship:** `renovate/standard.json`
@@ -524,6 +516,14 @@ run there after it
 - **WHEN** several mise tools have an update
 - **THEN** each has its own pull request, except that all uv pins of a
   repository share one and all Bun pins share one
+- **Checked at ship:** `renovate/standard.json`
+
+### Scenario: The lock files of one package manager refresh together
+
+- **WHEN** Renovate refreshes the lock files of a repository that has a
+  `uv.lock` and a `bun.lock`
+- **THEN** all its `uv.lock` files share one pull request, and its `bun.lock`
+  files share another
 - **Checked at ship:** `renovate/standard.json`
 
 ### Scenario: Images and actions are pinned to content
@@ -578,6 +578,9 @@ run there after it
 ## Out of scope
 
 - CI for `agent-main`.
+- The check of the first weekly refresh in `plume-works/agent-devcontainer`:
+  [The weekly lock file refresh is one pull request for each package
+  manager](20261229-weekly-lock-file-refresh.md).
 - A pre-commit hook that validates the preset.
 - Different update rules for `homelab-deployments`.
 - A window or a commit limit for the updates of our own images.
