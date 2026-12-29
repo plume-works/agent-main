@@ -306,7 +306,7 @@ repository settings
 **Files:** Modify, in `plume-works/vscode-expo-bridge`: `renovate.json`,
 `bunfig.toml`, `AGENTS.md`, `README.md`, `docs/knowledge/data/product.md`
 
-- [ ] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
+- [x] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
   and disables updates of `@types/vscode`, whose version must match the oldest
   VS Code that `engines.vscode` supports.
 - [ ] `renovate-config-validator --strict --no-global renovate.json` exits 0.
