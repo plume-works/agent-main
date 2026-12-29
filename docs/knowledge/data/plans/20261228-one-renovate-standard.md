@@ -361,7 +361,7 @@ run there after it
 - .devcontainer/**/!(docker-compose.pins.yml)
 ```
 
-- [ ] `renovate-release-age.md` names ADR-0001 and ADR-0002 of
+- [x] `renovate-release-age.md` names ADR-0001 and ADR-0002 of
   `plume-works/agent-main` as the decisions, and describes no daily window.
 - [ ] `hosted-renovate-app.md` describes no group of mise tools.
 
