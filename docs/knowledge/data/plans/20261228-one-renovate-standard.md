@@ -407,7 +407,7 @@ run there after it
 ```
 
 - [x] `renovate-config-validator --strict --no-global renovate.json` exits 0.
-- [ ] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
+- [x] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
 
 ### Task 15: plume-works/quill-as-a-service runs the standard
 
