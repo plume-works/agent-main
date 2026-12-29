@@ -419,7 +419,8 @@ run there after it
 
 ### Task 16: Move homelab-deployments to the standard
 
-**Files:** Modify, in `anton-matosov/homelab-deployments`: `renovate.json`
+**Files:** Modify, in `anton-matosov/homelab-deployments`: `renovate.json`,
+`pyproject.toml`
 
 - [ ] `renovate.json` extends
   `github>plume-works/agent-main//renovate/standard`, turns automerge off, and
