@@ -279,7 +279,7 @@ Rename: `devcontainer-compose-pins.yml` to
 **Closed by:** the merge of the pull request of Task 4, and the first Renovate
 run there after it
 
-- [ ] The Dependency Dashboard of `plume-works/agent-devcontainer` reports no
+- [x] The Dependency Dashboard of `plume-works/agent-devcontainer` reports no
   configuration problem.
 - [ ] That dashboard lists `plume-works/quill-gha` once.
 - [ ] A Renovate pull request pins the GitHub actions of the repository by
