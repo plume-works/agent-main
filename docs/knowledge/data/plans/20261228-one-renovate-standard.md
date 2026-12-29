@@ -386,7 +386,7 @@ run there after it
 **Closed by:** the merge of the pull request of Task 12, and the first Renovate
 run there after it
 
-- [ ] The Dependency Dashboard of `plume-works/quill-gha` reports no
+- [x] The Dependency Dashboard of `plume-works/quill-gha` reports no
   configuration problem.
 
 ### Task 14: Move plume-works/quill-as-a-service to the standard
