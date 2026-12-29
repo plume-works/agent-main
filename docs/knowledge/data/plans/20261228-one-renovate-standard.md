@@ -435,7 +435,7 @@ run there after it
 **Closed by:** the merge of the pull request of Task 16, and the first Renovate
 run there after it
 
-- [ ] The Dependency Dashboard of `anton-matosov/homelab-deployments` reports no
+- [x] The Dependency Dashboard of `anton-matosov/homelab-deployments` reports no
   configuration problem.
 
 ### Task 18: Move agent-main to the standard
