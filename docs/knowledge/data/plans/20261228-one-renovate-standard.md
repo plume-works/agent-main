@@ -428,7 +428,7 @@ run there after it
 - [x] The description in `renovate.json` names ADR-0001 of
   `plume-works/agent-main` as the shared decision that its selective automerge
   is an exception to.
-- [ ] `renovate-config-validator --strict --no-global renovate.json` exits 0.
+- [x] `renovate-config-validator --strict --no-global renovate.json` exits 0.
 
 ### Task 17: homelab-deployments runs the standard
 
