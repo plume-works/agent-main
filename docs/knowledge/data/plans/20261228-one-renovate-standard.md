@@ -282,7 +282,7 @@ run there after it
 - [x] The Dependency Dashboard of `plume-works/agent-devcontainer` reports no
   configuration problem.
 - [x] That dashboard lists `plume-works/quill-gha` once.
-- [ ] A Renovate pull request pins the GitHub actions of the repository by
+- [x] A Renovate pull request pins the GitHub actions of the repository by
   commit.
 
 ### Task 6: Require the tests of plume-works/quill-as-a-service
