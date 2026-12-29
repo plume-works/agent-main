@@ -593,3 +593,24 @@ run there after it
   preset's custom manager follows.
 - `.meta.yaml#projects` — the repositories that the standard covers, with this
   one.
+
+## Ship review
+
+`iwe-ship-reviewer` did this review on 2026-12-29.
+
+- [x] Verify found no CRITICAL problem — correct: **Ready to ship**:
+  `data/plans/20261228-one-renovate-standard` (zero CRITICAL, 1 WARNING, 1
+  SUGGESTION)
+- [x] Every ADR that the plan proposed is `stage: accepted` — correct:
+  `data/adr/0001-one-renovate-standard-for-every-repository`,
+  `data/adr/0002-uv-and-bun-hold-lock-files-for-3-days`
+- [x] Every ADR that the plan superseded is `stage: superseded` and in the
+  archive — not applicable: the plan superseded no ADR
+- [x] The plan is `stage: done` with `completed` and no `rank` — correct:
+  2026-12-29
+- [x] Every bug in `release` is `stage: done` with no `rank` — not applicable:
+  `release` lists no bug
+- [x] Every bug in `release` has a `## Fix` that links this plan — not
+  applicable: `release` lists no bug
+- [x] The plan and every bug that it completed are in the archive — correct:
+  `data/archive/next-release/plans/20261228-one-renovate-standard`
