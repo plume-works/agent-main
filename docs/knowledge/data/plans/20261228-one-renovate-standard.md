@@ -351,7 +351,7 @@ run there after it
   exits 0.
 - [x] `devcontainer-compose-pins.yml` is renamed to
   `.devcontainer/docker-compose.pins.yml`.
-- [ ] No file that the `**Files:**` line of this task lists names
+- [x] No file that the `**Files:**` line of this task lists names
   `devcontainer-compose-pins.yml`.
 - [ ] The `ros` filter of `.github/actions/paths-filter/action.yml` has these
   lines in place of `- .devcontainer/**`:
