@@ -298,7 +298,7 @@ repository settings
 **Closed by:** the user, or a session that the user allows to change the
 repository settings
 
-- [ ] The `main` ruleset of `plume-works/vscode-expo-bridge`, which requires the
+- [x] The `main` ruleset of `plume-works/vscode-expo-bridge`, which requires the
   `build` check, is active.
 
 ### Task 8: Move plume-works/vscode-expo-bridge to the standard
