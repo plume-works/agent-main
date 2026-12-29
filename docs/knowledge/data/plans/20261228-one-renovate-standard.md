@@ -347,7 +347,7 @@ run there after it
 }
 ```
 
-- [ ] `renovate-config-validator --strict --no-global .github/renovate.json`
+- [x] `renovate-config-validator --strict --no-global .github/renovate.json`
   exits 0.
 - [ ] `devcontainer-compose-pins.yml` is renamed to
   `.devcontainer/docker-compose.pins.yml`.
