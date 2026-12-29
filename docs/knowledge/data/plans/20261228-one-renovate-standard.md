@@ -281,7 +281,7 @@ run there after it
 
 - [x] The Dependency Dashboard of `plume-works/agent-devcontainer` reports no
   configuration problem.
-- [ ] That dashboard lists `plume-works/quill-gha` once.
+- [x] That dashboard lists `plume-works/quill-gha` once.
 - [ ] A Renovate pull request pins the GitHub actions of the repository by
   commit.
 
