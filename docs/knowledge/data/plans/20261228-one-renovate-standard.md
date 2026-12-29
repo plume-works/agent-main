@@ -321,7 +321,7 @@ run there after it
 
 - [x] The Dependency Dashboard of `plume-works/vscode-expo-bridge` reports no
   configuration problem.
-- [ ] Pull request 33 of the repository, which updates `@types/vscode`, is
+- [x] Pull request 33 of the repository, which updates `@types/vscode`, is
   closed without a merge.
 
 ### Task 10: Move Dr-QP/Dr.QP to the standard
