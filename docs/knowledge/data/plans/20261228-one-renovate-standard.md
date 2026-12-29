@@ -290,7 +290,7 @@ run there after it
 **Closed by:** the user, or a session that the user allows to change the
 repository settings
 
-- [ ] The `main` ruleset of `plume-works/quill-as-a-service` requires the `test`
+- [x] The `main` ruleset of `plume-works/quill-as-a-service` requires the `test`
   check.
 
 ### Task 7: Require the build of plume-works/vscode-expo-bridge
