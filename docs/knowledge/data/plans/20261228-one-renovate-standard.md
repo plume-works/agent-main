@@ -353,7 +353,7 @@ run there after it
   `.devcontainer/docker-compose.pins.yml`.
 - [x] No file that the `**Files:**` line of this task lists names
   `devcontainer-compose-pins.yml`.
-- [ ] The `ros` filter of `.github/actions/paths-filter/action.yml` has these
+- [x] The `ros` filter of `.github/actions/paths-filter/action.yml` has these
   lines in place of `- .devcontainer/**`:
 
 ```yaml
