@@ -319,7 +319,7 @@ repository settings
 **Closed by:** the merge of the pull request of Task 8, and the first Renovate
 run there after it
 
-- [ ] The Dependency Dashboard of `plume-works/vscode-expo-bridge` reports no
+- [x] The Dependency Dashboard of `plume-works/vscode-expo-bridge` reports no
   configuration problem.
 - [ ] Pull request 33 of the repository, which updates `@types/vscode`, is
   closed without a merge.
