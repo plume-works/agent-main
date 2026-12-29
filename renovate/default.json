@@ -1,7 +1,0 @@
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "The Renovate preset that plume-works repositories share. An edit reaches every repository that extends it on its next Renovate run. Squash merges copy the pull request body into the commit message, so the body leaves out the header, the configuration, the controls, and the footer.",
-  "extends": ["config:recommended"],
-  "prHeader": "",
-  "prBodyTemplate": "{{{table}}}{{{warnings}}}{{{notes}}}{{{changelogs}}}"
-}

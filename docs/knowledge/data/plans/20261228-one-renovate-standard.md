@@ -467,7 +467,7 @@ run there after it
 
 **Files:** Delete: `renovate/default.json`
 
-- [ ] `renovate/default.json` does not exist.
+- [x] `renovate/default.json` does not exist.
 
 ## Acceptance
 
