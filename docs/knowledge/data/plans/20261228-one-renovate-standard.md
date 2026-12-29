@@ -363,7 +363,7 @@ run there after it
 
 - [x] `renovate-release-age.md` names ADR-0001 and ADR-0002 of
   `plume-works/agent-main` as the decisions, and describes no daily window.
-- [ ] `hosted-renovate-app.md` describes no group of mise tools.
+- [x] `hosted-renovate-app.md` describes no group of mise tools.
 
 ### Task 11: Dr-QP/Dr.QP runs the standard
 
