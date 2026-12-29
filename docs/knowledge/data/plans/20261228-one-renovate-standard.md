@@ -309,7 +309,7 @@ repository settings
 - [x] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
   and disables updates of `@types/vscode`, whose version must match the oldest
   VS Code that `engines.vscode` supports.
-- [ ] `renovate-config-validator --strict --no-global renovate.json` exits 0.
+- [x] `renovate-config-validator --strict --no-global renovate.json` exits 0.
 - [ ] `bunfig.toml` sets `install.minimumReleaseAge` to `259200` seconds.
 - [ ] `AGENTS.md`, `README.md`, and `docs/knowledge/data/product.md` exempt
   Renovate's pull requests from the version bump that every change makes.
