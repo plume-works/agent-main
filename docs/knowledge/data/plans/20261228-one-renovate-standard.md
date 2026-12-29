@@ -330,8 +330,8 @@ run there after it
 `.github/actions/paths-filter/action.yml`, `.github/workflows/ci.yml`,
 `.github/workflows/validate-renovate-config.yml`,
 `.devcontainer/devcontainer.json`, `.devcontainer/docker-compose.yml`,
-`.agent.metadata.json`,
-`docs/knowledge/data/architecture/renovate-release-age.md`,
+`.agent.metadata.json`, `docker/ros/desktop/ros-desktop.Dockerfile`,
+`pyproject.toml`, `docs/knowledge/data/architecture/renovate-release-age.md`,
 `docs/knowledge/data/architecture/hosted-renovate-app.md`; Rename:
 `devcontainer-compose-pins.yml` to `.devcontainer/docker-compose.pins.yml`
 
