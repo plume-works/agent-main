@@ -336,7 +336,8 @@ run there after it
 `devcontainer-compose-pins.yml` to `.devcontainer/docker-compose.pins.yml`
 
 - [x] `.github/renovate.json` extends
-  `github>plume-works/agent-main//renovate/standard` and holds only this rule:
+  `github>plume-works/agent-main//renovate/standard` and holds only the rule
+  that leaves `build123d` and `nanocct` to a person, and this rule:
 
 ```json
 {
