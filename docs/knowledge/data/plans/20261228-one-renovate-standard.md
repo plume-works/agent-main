@@ -217,7 +217,7 @@ and Task 14 add the Bun setting.
 **Closed by:** the merge of the pull request of Task 2, and the first Renovate
 run there after it
 
-- [ ] The Dependency Dashboard of `plume-works/images` reports no configuration
+- [x] The Dependency Dashboard of `plume-works/images` reports no configuration
   problem.
 
 ### Task 4: Move plume-works/agent-devcontainer to the standard
