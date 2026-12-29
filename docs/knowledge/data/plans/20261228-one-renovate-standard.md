@@ -449,7 +449,7 @@ run there after it
 
 **Closed by:** the push of Task 18, and the first Renovate run there after it
 
-- [ ] The Dependency Dashboard of `plume-works/agent-main` reports no
+- [x] The Dependency Dashboard of `plume-works/agent-main` reports no
   configuration problem.
 - [ ] That dashboard lists `https://github.com/plume-works/agent-devcontainer`.
 
