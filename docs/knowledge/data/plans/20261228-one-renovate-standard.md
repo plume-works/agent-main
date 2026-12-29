@@ -335,7 +335,7 @@ run there after it
 `docs/knowledge/data/architecture/hosted-renovate-app.md`; Rename:
 `devcontainer-compose-pins.yml` to `.devcontainer/docker-compose.pins.yml`
 
-- [ ] `.github/renovate.json` extends
+- [x] `.github/renovate.json` extends
   `github>plume-works/agent-main//renovate/standard` and holds only this rule:
 
 ```json
