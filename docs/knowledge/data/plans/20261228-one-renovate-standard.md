@@ -441,7 +441,7 @@ run there after it
 
 **Files:** Modify: `renovate.json`
 
-- [ ] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
+- [x] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
   and turns automerge off, because this repository has no CI.
 
 ### Task 19: agent-main runs the standard

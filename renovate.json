@@ -1,6 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "No automerge, because this repository has no CI: ADR-0001",
   "extends": [
-    "github>plume-works/agent-main//renovate/default"
-  ]
+    "github>plume-works/agent-main//renovate/standard"
+  ],
+  "automerge": false
 }
