@@ -379,7 +379,7 @@ run there after it
 
 - [x] `renovate.json` extends `github>plume-works/agent-main//renovate/standard`
   and holds no rule of its own.
-- [ ] `renovate-config-validator --strict --no-global renovate.json` exits 0.
+- [x] `renovate-config-validator --strict --no-global renovate.json` exits 0.
 
 ### Task 13: plume-works/quill-gha runs the standard
 
