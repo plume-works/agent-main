@@ -415,7 +415,7 @@ run there after it
 **Closed by:** the merge of the pull request of Task 14, and the first Renovate
 run there after it
 
-- [ ] The Dependency Dashboard of `plume-works/quill-as-a-service` reports no
+- [x] The Dependency Dashboard of `plume-works/quill-as-a-service` reports no
   configuration problem.
 
 ### Task 16: Move homelab-deployments to the standard
