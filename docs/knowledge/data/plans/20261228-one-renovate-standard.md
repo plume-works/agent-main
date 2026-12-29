@@ -425,7 +425,7 @@ run there after it
 - [x] `renovate.json` extends
   `github>plume-works/agent-main//renovate/standard`, turns automerge off, and
   keeps only the rules that select its updates or are true of it alone.
-- [ ] The description in `renovate.json` names ADR-0001 of
+- [x] The description in `renovate.json` names ADR-0001 of
   `plume-works/agent-main` as the shared decision that its selective automerge
   is an exception to.
 - [ ] `renovate-config-validator --strict --no-global renovate.json` exits 0.
