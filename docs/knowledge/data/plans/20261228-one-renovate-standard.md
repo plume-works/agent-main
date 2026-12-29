@@ -371,7 +371,7 @@ run there after it
 **Closed by:** the merge of the pull request of Task 10, and the first Renovate
 run there after it
 
-- [ ] The Dependency Dashboard of `Dr-QP/Dr.QP` reports no configuration
+- [x] The Dependency Dashboard of `Dr-QP/Dr.QP` reports no configuration
   problem.
 
 ### Task 12: Move plume-works/quill-gha to the standard
