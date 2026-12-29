@@ -422,7 +422,7 @@ run there after it
 **Files:** Modify, in `anton-matosov/homelab-deployments`: `renovate.json`,
 `pyproject.toml`
 
-- [ ] `renovate.json` extends
+- [x] `renovate.json` extends
   `github>plume-works/agent-main//renovate/standard`, turns automerge off, and
   keeps only the rules that select its updates or are true of it alone.
 - [ ] The description in `renovate.json` names ADR-0001 of
