@@ -63,3 +63,23 @@ None — no behavioral change
 
 - `renovate/standard.json#packageRules` — the two rules that group the refresh
   of lock files by package manager.
+
+## Ship review
+
+`iwe-ship-reviewer` did this review on 2026-12-30.
+
+- [x] Verify found no CRITICAL problem — correct: **Ready to ship** —
+  `data/plans/20261229-weekly-lock-file-refresh` (zero CRITICAL, zero WARNING,
+  zero SUGGESTION)
+- [x] Every ADR that the plan proposed is `stage: accepted` — not applicable:
+  the plan proposed no ADR
+- [x] Every ADR that the plan superseded is `stage: superseded` and in the
+  archive — not applicable: the plan superseded no ADR
+- [x] The plan is `stage: done` with `completed` and no `rank` — correct:
+  2026-12-30
+- [x] Every bug in `release` is `stage: done` with no `rank` — not applicable:
+  `release` lists no bug
+- [x] Every bug in `release` has a `## Fix` that links this plan — not
+  applicable: `release` lists no bug
+- [x] The plan and every bug that it completed are in the archive — correct:
+  `data/archive/next-release/plans/20261229-weekly-lock-file-refresh`
