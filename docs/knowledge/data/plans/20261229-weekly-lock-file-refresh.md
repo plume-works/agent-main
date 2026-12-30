@@ -40,7 +40,7 @@ Dashboard starts a refresh before its schedule.
 **Closed by:** the first Renovate run in `plume-works/agent-devcontainer` after
 it moved to the standard
 
-- [ ] The Dependency Dashboard of `plume-works/agent-devcontainer` lists the
+- [x] The Dependency Dashboard of `plume-works/agent-devcontainer` lists the
   refresh of the Bun lock files on a branch other than that of the uv lock
   files.
 
