@@ -32,7 +32,7 @@ Dashboard starts a refresh before its schedule.
 **Closed by:** the first Renovate refresh of the uv lock files in
 `plume-works/agent-devcontainer`
 
-- [ ] The Renovate pull request in `plume-works/agent-devcontainer` that
+- [x] The Renovate pull request in `plume-works/agent-devcontainer` that
   refreshes the uv lock files changes no `bun.lock`.
 
 ### Task 2: The Bun refresh has its own branch
