@@ -1,4 +1,5 @@
 [tools]
+"aqua:1password/cli" = "2.44.0"
 "github:gitkb/meta" = "0.4.1"
 "github:iwe-org/iwe" = { version = "0.40.0", version_prefix = "iwe-v" }
 pre-commit = "4.7.0"
