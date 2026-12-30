@@ -581,7 +581,7 @@ run there after it
 - CI for `agent-main`.
 - The check of the first weekly refresh in `plume-works/agent-devcontainer`:
   [The weekly lock file refresh is one pull request for each package
-  manager](../../../plans/20261229-weekly-lock-file-refresh.md).
+  manager](20261229-weekly-lock-file-refresh.md).
 - A pre-commit hook that validates the preset.
 - Different update rules for `homelab-deployments`.
 - A window or a commit limit for the updates of our own images.

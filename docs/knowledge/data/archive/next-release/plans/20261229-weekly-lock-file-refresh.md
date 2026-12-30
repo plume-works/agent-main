@@ -1,7 +1,9 @@
 ---
 type: plan
 description: Confirm in agent-devcontainer that Renovate refreshes the uv lock files and the Bun lock file apart from each other.
+stage: done
 created: 2026-12-29
+completed: 2026-12-30
 release: internal
 ---
 
@@ -9,8 +11,7 @@ release: internal
 
 ## Context
 
-[One Renovate standard for every
-repository](../archive/next-release/plans/20261228-one-renovate-standard.md)
+[One Renovate standard for every repository](20261228-one-renovate-standard.md)
 groups the refresh of lock files by package manager. The pull requests and the
 dashboard of Renovate show whether the groups work.
 `plume-works/agent-devcontainer` has lock files of both managers: two `uv.lock`
