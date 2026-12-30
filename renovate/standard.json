@@ -13,7 +13,7 @@
   "prHourlyLimit": 0,
   "minimumReleaseAge": "3 days",
   "lockFileMaintenance": {
-    "description": "A refresh has no release timestamp. The package manager applies the wait to the packages.",
+    "description": "A refresh has no release timestamp, so the wait would hold it forever. uv and Bun apply the wait to the packages themselves: ADR-0002. Other package managers apply none.",
     "enabled": true,
     "minimumReleaseAge": null
   },
