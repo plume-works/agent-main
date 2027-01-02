@@ -8,9 +8,10 @@ stage: living
 
 ## What is it
 
-The shared LLM wiki of the plume-works repositories, `Dr-QP/Dr.QP`, and
-`anton-matosov/homelab-deployments`: the home for the decisions and knowledge
-that affect more than one of them. `.meta.yaml` lists these repositories.
+The shared LLM wiki of the plume-works repositories, `Dr-QP/Dr.QP`,
+`anton-matosov/homelab-deployments`, and `anton-matosov/actions`: the home for
+the decisions and knowledge that affect more than one of them. `.meta.yaml`
+lists these repositories.
 
 An agent or a maintainer who works in any of these repositories reads here what
 holds across all of them. Knowledge that affects one repository stays in that

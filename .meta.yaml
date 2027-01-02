@@ -20,3 +20,6 @@ projects:
   homelab-deployments:
     repo: https://github.com/anton-matosov/homelab-deployments.git
     path: repos/homelab-deployments
+  actions:
+    repo: https://github.com/anton-matosov/actions.git
+    path: repos/actions

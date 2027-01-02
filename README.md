@@ -1,6 +1,6 @@
 # agent-main
 
-The shared LLM wiki of the plume-works repositories, [Dr.QP](https://github.com/Dr-QP/Dr.QP), and [homelab-deployments](https://github.com/anton-matosov/homelab-deployments): decisions and knowledge that affect more than one of them. `.meta.yaml` lists the repositories.
+The shared LLM wiki of the plume-works repositories, [Dr.QP](https://github.com/Dr-QP/Dr.QP), [homelab-deployments](https://github.com/anton-matosov/homelab-deployments), and [actions](https://github.com/anton-matosov/actions): decisions and knowledge that affect more than one of them. `.meta.yaml` lists the repositories.
 
 Start with [the product document](docs/knowledge/data/product.md). Agents follow [the operating manual](docs/knowledge/AGENTS.md).
 
