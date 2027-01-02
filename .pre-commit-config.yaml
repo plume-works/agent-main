@@ -2,7 +2,7 @@ default_install_hook_types: [pre-commit, commit-msg]
 repos:
   # The knowledge-graph checks that agent-devcontainer publishes: docs/knowledge/schema/.
   - repo: https://github.com/plume-works/agent-devcontainer
-    rev: 8f2bf0010a596ff578ecdc478a4c5ea40177f80f
+    rev: f15ac94a4c1f3290e94320af373c7d71d3c6608e
     hooks:
       - id: completion-evidence
       - id: ship-records
@@ -32,7 +32,7 @@ repos:
         name: validate agent files
         entry: >-
           mise exec -- uvx --from
-          git+https://github.com/plume-works/agent-devcontainer@862591ba8a740ca2a9c10905b8dca8882c924acc#subdirectory=py_packages/validate_agent_files
+          git+https://github.com/plume-works/agent-devcontainer@f15ac94a4c1f3290e94320af373c7d71d3c6608e#subdirectory=py_packages/validate_agent_files
           validate_agent_files
         language: system
         files: '(^|/)(skills/.*/SKILL\.md|agents/.*\.agent\.md)$'
